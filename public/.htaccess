@@ -1,0 +1,15 @@
+# /public/.htaccess
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Adapte la base à TON chemin public
+  # si ton URL publique est http://localhost/med/public/
+  RewriteBase /mediatheque_paris_grp3/public/
+
+  # Ne pas réécrire les vrais fichiers/dossiers (assets, images, etc.)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Réécriture des "pretty URLs" vers index.php?url=...
+  RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+</IfModule>
